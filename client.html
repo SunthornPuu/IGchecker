@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>IGchecker</title>
+</head>
+
+<body>
+    <h1>IGchecker</h1>
+    <form id="form">
+        <input type="file" id="follower" accept=".json" /> follower
+        <br />
+        <input type="file" id="following" accept=".json" /> following
+        <br />
+        <button onclick="submit()">Submit</button>
+    </form>
+    <div id="result"></div>
+    <script src="client.js">
+        form.addEventListener('submit', function (event) {
+            event.preventDefault(); // Stop the page from refreshing
+
+            // Get form data
+            const formData = new FormData(form);
+            const name = formData.get('name');
+            const email = formData.get('email');
+
+            // Display result without refreshing
+            resultDiv.innerHTML = `<p>✅ Form submitted!<br>Name: ${name}<br>Email: ${email}</p>`;
+
+            // Optionally reset the form
+            form.reset();
+        });
+    </script>
+</body>
+
+</html>
